@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billah — Software Engineer, AI Applications &amp; Human-Centered Design</title>
-<meta name="description" content="Portfolio of Billah — Software Engineer building AI applications with human-centered design.">
+<title>Billah | Software Engineer, AI Applications &amp; Human-Centered Design</title>
+<meta name="description" content="Portfolio of Billah (Priscilla Mugerwa), a software engineer building AI applications with human-centered design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -116,6 +116,7 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
     padding: 40px; margin-bottom: 28px; position: relative; overflow:hidden;
   }
+  .project.featured{ border-color: rgba(232,169,77,0.45); }
   .project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap: 24px; flex-wrap: wrap; }
   .project-tag{
     font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
@@ -124,6 +125,11 @@
   }
   .project h3{ font-family: var(--display); font-size: 1.6rem; font-weight: 600; margin-bottom: 10px; }
   .project p{ color: var(--text-muted); max-width: 640px; margin-bottom: 20px; }
+  .highlights{ list-style:none; max-width: 640px; margin: -6px 0 22px; }
+  .highlights li{
+    color: var(--text-muted); font-size: 0.95rem; padding: 4px 0 4px 20px; position: relative;
+  }
+  .highlights li::before{ content: "›"; color: var(--amber); position:absolute; left: 4px; font-weight: 600; }
   .stack{ display:flex; flex-wrap:wrap; gap: 8px; margin-bottom: 22px; }
   .stack span{
     font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted);
@@ -135,8 +141,6 @@
     display:inline-flex; align-items:center; gap:6px;
   }
   .project-links a:hover{ text-decoration: underline; }
-  .project.placeholder{ border-style: dashed; opacity: 0.75; }
-  .project.placeholder p.hint{ font-family: var(--mono); font-size: 0.82rem; color: var(--pulse); }
 
   /* SKILLS */
   .skills-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 28px; }
@@ -186,9 +190,9 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Los Angeles, CA · Open to full-time roles</span>
+    <span class="eyebrow">Los Angeles, CA · Open to full-time roles &amp; freelance projects</span>
     <h1>Software Engineer,<br><em>AI Applications &amp; Human-Centered</em> Design.</h1>
-    <p class="lede">"I don't just build technology because I can. I think about the people using it." Currently studying Computer Science at CSUN, shipping projects solo at hackathons, and looking for a full-time team to build with.</p>
+    <p class="lede">"I don't just build technology because I can. I think about the people using it." Currently studying Computer Science at CSUN, shipping projects solo at hackathons, and building websites for real clients.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#projects">View my work</a>
       <a class="btn btn-ghost" href="/resume.pdf" download>Download résumé</a>
@@ -209,8 +213,33 @@
       <span class="section-num">01</span>
       <h2>Selected Projects</h2>
     </div>
-    <p class="section-intro">Built solo, end to end — from idea to deployed product.</p>
+    <p class="section-intro">From idea to deployed product: AI apps, hackathon builds, and websites made for real people.</p>
 
+    <!-- RENTCHECK -->
+    <div class="project featured">
+      <div class="project-top">
+        <div>
+          <span class="project-tag">Full-Stack · AI · Real-Time</span>
+          <h3>RentCheck</h3>
+        </div>
+      </div>
+      <p>A web app that helps students avoid bad leases. Paste an apartment listing and get an AI summary of costs, requirements, red flags, and questions to ask the landlord. Then invite your roommates and vote together in real time before anyone signs.</p>
+      <ul class="highlights">
+        <li>Google sign-in with server-side permissions: only invited roommates can see a listing</li>
+        <li>AI runs on the server, so no API keys ever reach the browser</li>
+        <li>Live voting that updates on every screen instantly, with a shared Go / Ask / Pass decision</li>
+        <li>25 unit tests plus manual two-account testing that caught bugs the automated checks missed</li>
+      </ul>
+      <div class="stack">
+        <span>TypeScript</span><span>Vite</span><span>DeepSpace</span><span>AI</span><span>Real-Time Sync</span><span>Vitest</span>
+      </div>
+      <div class="project-links">
+        <a href="https://rentcheck.app.space" target="_blank" rel="noopener">Live site ↗</a>
+        <a href="https://github.com/Mpriscilla/rentcheck" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+
+    <!-- TAILORCV -->
     <div class="project">
       <div class="project-top">
         <div>
@@ -218,16 +247,17 @@
           <h3>TailorCV</h3>
         </div>
       </div>
-      <p>An AI-powered resume feedback tool. Paste a resume and a job description, and it returns a match score, flags missing keywords, and suggests specific bullet-point rewrites — built to help job seekers pass ATS screening before a human ever sees their resume.</p>
+      <p>An AI-powered resume feedback tool. Paste a resume and a job description, and it returns a match score, flags missing keywords, and suggests specific bullet-point rewrites, built to help job seekers pass ATS screening before a human ever sees their resume.</p>
       <div class="stack">
         <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude API</span><span>Vercel</span>
       </div>
       <div class="project-links">
-        <a href="https://techwithbillah.com" target="_blank" rel="noopener">Live site ↗</a>
-        <a href="https://github.com/Mpriscilla" target="_blank" rel="noopener">Source ↗</a>
+        <a href="https://tailorcv.techwithbillah.com" target="_blank" rel="noopener">Live site ↗</a>
+        <a href="https://github.com/Mpriscilla/tailorcv" target="_blank" rel="noopener">Source ↗</a>
       </div>
     </div>
 
+    <!-- SHIELD UP -->
     <div class="project">
       <div class="project-top">
         <div>
@@ -235,15 +265,51 @@
           <h3>Shield Up!</h3>
         </div>
       </div>
-      <p>A digital safety simulator for kids ages 8–13, built to turn "safety rules" into "safety reflexes." Players practice spotting grooming, social engineering, and phishing attempts in real, controlled chat scenarios instead of reading a lecture or pamphlet — built on a "Calm Tech" design philosophy that keeps the interface distraction-free so the safe choice is always the clear one.</p>
+      <p>A digital safety simulator for kids ages 8 to 13, built to turn "safety rules" into "safety reflexes." Players practice spotting grooming, social engineering, and phishing attempts in real, controlled chat scenarios instead of reading a lecture or pamphlet. Built on a "Calm Tech" design philosophy that keeps the interface distraction-free, so the safe choice is always the clear one.</p>
       <div class="stack">
         <span>HTML5</span><span>CSS3</span><span>JavaScript (ES6)</span><span>ElevenLabs API</span>
       </div>
       <div class="project-links">
-        <a href="https://github.com/Mpriscilla" target="_blank" rel="noopener">Source ↗</a>
+        <a href="https://www.youtube.com/@PriscillaMugerwa" target="_blank" rel="noopener">Watch demo ↗</a>
       </div>
     </div>
 
+    <!-- CLIENT BLOG -->
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <span class="project-tag">Client Project</span>
+          <h3>Music Blog for a Client</h3>
+        </div>
+      </div>
+      <p>A custom web page built for a client to showcase their favorite musicians. I gathered the client's requirements, designed a layout around their content, and delivered a clean, easy-to-browse page they could share.</p>
+      <div class="stack">
+        <span>HTML</span><span>CSS</span><span>Client Requirements</span><span>Content Layout</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Mpriscilla/client-blog-priscillamugerwa" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+
+    <!-- FRESHEATS -->
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <span class="project-tag">Responsive Web Design</span>
+          <h3>Fresh Eats</h3>
+        </div>
+      </div>
+      <p>A responsive website for a meal-plan service that guides visitors from "how it works" to choosing a plan, browsing the menu, and signing up. Content is organized into clear sections with smooth scrolling and a mobile-friendly menu, so people can find what they need on any device.</p>
+      <div class="stack">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>Font Awesome</span>
+      </div>
+      <div class="project-links">
+        <a href="https://mpriscilla.github.io/priscilla-mugerwa-fresheats/" target="_blank" rel="noopener">Live site ↗</a>
+        <a href="https://github.com/Mpriscilla/priscilla-mugerwa-fresheats" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+
+    <!-- THIS PORTFOLIO -->
     <div class="project">
       <div class="project-top">
         <div>
@@ -256,7 +322,7 @@
         <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span>
       </div>
       <div class="project-links">
-        <a href="https://github.com/Mpriscilla" target="_blank" rel="noopener">Source ↗</a>
+        <a href="https://github.com/Mpriscilla/portfolio" target="_blank" rel="noopener">Source ↗</a>
       </div>
     </div>
   </div>
@@ -270,10 +336,10 @@
     </div>
     <div class="about-grid">
       <div>
-        <p>I spent over five years as a caregiver — for residents in recuperative care, for elderly clients, and for my own grandmother — before turning toward software engineering. <strong>That background isn't separate from my engineering, it shapes it.</strong> Years spent reading what people need before they say it out loud made me pay attention to the person on the other side of whatever I build.</p>
+        <p>I spent over five years as a caregiver, for residents in recuperative care, for elderly clients, and for my own grandmother, before turning toward software engineering. <strong>That background isn't separate from my engineering, it shapes it.</strong> Years spent reading what people need before they say it out loud made me pay attention to the person on the other side of whatever I build.</p>
         <p style="font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--amber); border-left: 3px solid var(--amber); padding-left: 20px; margin: 28px 0;">"I don't just build technology because I can. I think about the people using it."</p>
-        <p>Now I'm a Computer Science student at CSUN (California State University, Northridge), after earning my Associate's Degree in Computer Science from Los Angeles Valley College (2024–2026). I compete in hackathons as a solo developer under the name <strong>"One Woman Ship."</strong> I hold a Certificate in Web Development and Project Management, covering front-end development, Agile methodology, and QA — and I ship real projects, not just coursework.</p>
-        <p>I'm looking for a full-time engineering team where I can keep building — and keep learning fast.</p>
+        <p>Now I'm a Computer Science student at CSUN (California State University, Northridge), after earning my Associate's Degree in Computer Science from Los Angeles Valley College (2024 to 2026). I compete in hackathons as a solo developer under the name <strong>"One Woman Ship."</strong> I hold a Certificate in Web Development and Project Management, covering front-end development, Agile methodology, and QA, and I ship real projects, not just coursework.</p>
+        <p>I'm looking for a full-time engineering team where I can keep building and keep learning fast, and I take on freelance web projects along the way.</p>
       </div>
       <div>
         <div class="stat-card">
@@ -282,7 +348,7 @@
         </div>
         <div class="stat-card">
           <div class="num">Solo</div>
-          <div class="label">Hackathon developer — "One Woman Ship"</div>
+          <div class="label">Hackathon developer: "One Woman Ship"</div>
         </div>
         <div class="stat-card">
           <div class="num">CSUN</div>
@@ -290,7 +356,7 @@
         </div>
         <div class="stat-card">
           <div class="num">A.A.</div>
-          <div class="label">Associate's Degree, Computer Science — Los Angeles Valley College (2024–2026)</div>
+          <div class="label">Associate's Degree, Computer Science, Los Angeles Valley College (2024 to 2026)</div>
         </div>
       </div>
     </div>
@@ -307,7 +373,7 @@
       <div class="skill-group">
         <h4>Languages &amp; Tools</h4>
         <ul>
-          <li>HTML / CSS / JavaScript</li>
+          <li>HTML / CSS / JavaScript / TypeScript</li>
           <li>Bootstrap &amp; React</li>
           <li>Git &amp; GitHub</li>
           <li>WordPress</li>
@@ -342,17 +408,18 @@
   <div class="wrap">
     <div class="contact-card">
       <h2>Let's build something.</h2>
-      <p>I'm actively looking for a full-time software engineering role. If my work is a fit for your team, I'd love to hear from you.</p>
+      <p>I'm looking for a full-time software engineering role and open to freelance web projects. If my work is a fit, I'd love to hear from you.</p>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:priscillamugerwa786@gmail.com">Email me</a>
         <a class="btn btn-ghost" href="https://github.com/Mpriscilla" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/priscilla-mn" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  techwithbillah.com — built by Billah
+  techwithbillah.com · built by Billah
 </footer>
 
 </body>
